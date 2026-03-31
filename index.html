@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Writes — Blog by Gautam</title>
+<meta name="description" content="Ideas, stories and code from Lucknow by Gautam">
+<meta name="keywords" content="blog, tech, gaming, web dev, lucknow, gautam">
+<meta name="author" content="Gautam">
+<meta property="og:title" content="GK Writes">
+<meta property="og:description" content="Ideas, stories and code from Lucknow">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0d0d;
+  --paper: #faf8f3;
+  --cream: #f2ede3;
+  --accent: #bf2419;
+  --gold: #d4a843;
+  --muted: #7a7065;
+  --border: #ddd6c8;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;}
+
+/* HEADER */
+.site-header{background:var(--ink);position:sticky;top:0;z-index:200;border-bottom:3px solid var(--accent);}
+.header-inner{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;height:60px;gap:20px;}
+.logo{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:#fff;flex-shrink:0;}
+.logo span{color:var(--accent);}
+.main-nav{display:flex;gap:2px;flex:1;overflow-x:auto;}
+.nav-link{color:rgba(255,255,255,0.6);font-size:0.8rem;padding:6px 12px;border-radius:3px;transition:all 0.2s;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,0.08);}
+.header-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;}
+.search-btn{background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:1.1rem;padding:6px;}
+.search-btn:hover{color:#fff;}
+.write-btn{background:var(--accent);color:#fff;padding:7px 14px;border-radius:3px;font-size:0.8rem;font-family:var(--sans);}
+
+/* SEARCH */
+.search-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:500;display:flex;flex-direction:column;align-items:center;padding-top:80px;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.search-overlay.open{opacity:1;pointer-events:all;}
+.search-box{display:flex;width:min(580px,90vw);border:2px solid var(--accent);border-radius:3px;overflow:hidden;}
+.search-box input{flex:1;background:#111;border:none;padding:14px 18px;color:#fff;font-family:var(--sans);font-size:1rem;outline:none;}
+.search-box input::placeholder{color:rgba(255,255,255,0.3);}
+.search-close{background:var(--accent);border:none;color:#fff;padding:14px 18px;font-size:1.1rem;cursor:pointer;}
+.search-results{width:min(580px,90vw);margin-top:10px;max-height:60vh;overflow-y:auto;}
+.sr-item{display:block;background:#1a1a1a;border:1px solid rgba(255,255,255,0.08);padding:14px 18px;margin-bottom:6px;border-radius:3px;cursor:pointer;}
+.sr-item:hover{border-color:var(--accent);}
+.sr-cat{font-size:0.65rem;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:3px;}
+.sr-title{color:#fff;font-family:var(--serif);font-size:0.95rem;}
+.sr-empty{color:rgba(255,255,255,0.4);text-align:center;padding:24px;font-family:var(--mono);}
+
+/* HERO */
+.hero{background:linear-gradient(140deg,#0d0d0d 0%,#1e0a06 60%,#2a0f08 100%);color:#fff;overflow:hidden;}
+.hero-inner{max-width:1100px;margin:0 auto;padding:56px 20px;}
+.hero-badge{display:inline-block;background:var(--accent);color:#fff;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;margin-bottom:22px;font-family:var(--mono);}
+.hero-grid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;}
+.hero-cat{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-family:var(--mono);margin-bottom:10px;}
+.hero-title{font-family:var(--serif);font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;line-height:1.12;margin-bottom:14px;}
+.hero-title a{color:#fff;}
+.hero-title a:hover{color:var(--gold);}
+.hero-excerpt{font-size:0.95rem;color:rgba(255,255,255,0.6);max-width:520px;line-height:1.75;margin-bottom:20px;}
+.hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:0.75rem;color:rgba(255,255,255,0.4);font-family:var(--mono);margin-bottom:24px;}
+.hero-meta .rt{color:var(--gold);}
+.hero-btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 24px;font-size:0.88rem;font-weight:500;border-radius:3px;transition:all 0.2s;}
+.hero-btn:hover{background:#a01f15;transform:translateY(-2px);}
+.hero-emoji{font-size:clamp(4rem,10vw,7rem);opacity:0.85;animation:float 3s ease-in-out infinite;user-select:none;}
+.hero-empty{text-align:center;max-width:500px;margin:0 auto;}
+.hero-empty h1{font-family:var(--serif);font-size:2.5rem;color:#fff;margin-bottom:10px;}
+.hero-empty p{color:rgba(255,255,255,0.5);margin-bottom:24px;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* TICKER */
+.ticker-wrap{background:var(--accent);overflow:hidden;padding:8px 0;white-space:nowrap;}
+.ticker{display:inline-block;animation:ticker 30s linear infinite;color:rgba(255,255,255,0.9);font-size:0.7rem;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;}
+.ticker span{margin:0 18px;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* MAIN */
+.main-wrap{max-width:1100px;margin:0 auto;padding:48px 20px;}
+.main-grid{display:grid;grid-template-columns:1fr 280px;gap:52px;align-items:start;}
+@media(max-width:768px){.main-grid{grid-template-columns:1fr;}.sidebar{display:none;}.hero-grid{grid-template-columns:1fr;}.hero-emoji{display:none;}.main-nav{display:none;}}
+
+/* SECTION HDR */
+.section-hdr{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.section-hdr h2{font-family:var(--serif);font-size:1.4rem;font-weight:700;white-space:nowrap;}
+.section-line{flex:1;height:1px;background:var(--border);}
+
+/* POST CARDS */
+.posts-grid{display:flex;flex-direction:column;gap:20px;}
+.post-card{background:#fff;border:1px solid var(--border);border-radius:3px;display:grid;grid-template-columns:80px 1fr;overflow:hidden;transition:all 0.25s;cursor:pointer;animation:slideUp 0.5s ease both;}
+.post-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.12);transform:translateY(-3px);border-color:var(--accent);}
+.pc-emoji{background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:2.2rem;border-right:1px solid var(--border);}
+.pc-body{padding:18px 20px;}
+.pc-cat{font-size:0.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-family:var(--mono);margin-bottom:6px;}
+.pc-title{font-family:var(--serif);font-size:1.15rem;font-weight:700;line-height:1.3;margin-bottom:7px;color:var(--ink);}
+.pc-title:hover{color:var(--accent);}
+.pc-excerpt{font-size:0.84rem;color:#605850;line-height:1.65;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pc-footer{display:flex;gap:14px;font-size:0.72rem;color:var(--muted);font-family:var(--mono);border-top:1px solid var(--border);padding-top:10px;}
+.pc-rt{color:var(--gold);}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:75px;}
+.widget{background:#fff;border:1px solid var(--border);border-radius:3px;padding:20px;}
+.widget-title{font-family:var(--serif);font-size:1rem;font-weight:700;margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid var(--accent);display:inline-block;}
+.author-widget{text-align:center;}
+.author-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.8rem;color:#fff;font-weight:700;}
+.author-name{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:7px;}
+.author-bio{font-size:0.82rem;color:#666;line-height:1.6;margin-bottom:14px;}
+.author-stats{display:flex;justify-content:center;gap:22px;margin-bottom:14px;}
+.astat{text-align:center;}
+.astat-n{display:block;font-family:var(--mono);font-size:1.2rem;font-weight:500;color:var(--accent);}
+.astat-l{font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);}
+.cat-list{display:flex;flex-direction:column;gap:3px;}
+.cat-item{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:3px;font-size:0.84rem;transition:all 0.2s;color:#444;cursor:pointer;}
+.cat-item:hover{background:var(--cream);color:var(--accent);}
+.cat-count{background:var(--cream);color:var(--muted);font-size:0.7rem;padding:2px 8px;border-radius:20px;font-family:var(--mono);}
+.nl-widget{background:var(--ink);border-color:var(--ink);}
+.nl-widget .widget-title{color:#fff;}
+.nl-text{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:12px;}
+.nl-input{width:100%;padding:10px 13px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:3px;color:#fff;font-family:var(--sans);font-size:0.86rem;outline:none;margin-bottom:8px;}
+.nl-input::placeholder{color:rgba(255,255,255,0.3);}
+.nl-btn{width:100%;padding:10px;background:var(--accent);border:none;border-radius:3px;color:#fff;font-family:var(--sans);font-weight:500;cursor:pointer;font-size:0.86rem;}
+.nl-btn:hover{background:#a01f15;}
+
+/* ARTICLE PAGE */
+.article-wrap{max-width:720px;margin:0 auto;padding:48px 20px;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:0.8rem;cursor:pointer;margin-bottom:32px;font-family:var(--mono);}
+.back-btn:hover{color:var(--accent);}
+.art-cat{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-family:var(--mono);margin-bottom:10px;}
+.art-title{font-family:var(--serif);font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;line-height:1.2;margin-bottom:16px;}
+.art-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:0.76rem;color:var(--muted);font-family:var(--mono);padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:32px;}
+.art-meta strong{color:var(--ink);}
+.art-cover{background:linear-gradient(135deg,var(--ink) 0%,#2a0f08 100%);height:260px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:5rem;margin-bottom:32px;}
+.art-body{font-size:1.05rem;line-height:1.85;color:#2a2a2a;font-family:var(--serif);}
+.art-body p{margin-bottom:1.4em;}
+.art-body h2{font-size:1.5rem;margin:1.5em 0 0.5em;color:var(--ink);}
+.art-body strong{font-weight:700;color:var(--ink);}
+.related-section{margin-top:56px;padding-top:32px;border-top:1px solid var(--border);}
+.related-title{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin-bottom:20px;}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+.related-card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:16px;cursor:pointer;transition:all 0.2s;}
+.related-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.rc-cat{font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-family:var(--mono);margin-bottom:6px;}
+.rc-title{font-family:var(--serif);font-size:0.95rem;font-weight:700;line-height:1.3;}
+
+/* ADMIN PAGE */
+.admin-wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 63px);}
+@media(max-width:600px){.admin-wrap{grid-template-columns:1fr;}.admin-sidebar{display:none;}}
+.admin-sidebar{background:var(--ink);padding:24px 0;}
+.admin-logo{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,0.08);font-family:var(--serif);font-style:italic;font-size:1.1rem;color:#fff;margin-bottom:8px;}
+.adnav{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;font-size:0.84rem;color:rgba(255,255,255,0.55);transition:all 0.2s;border-left:3px solid transparent;}
+.adnav:hover,.adnav.active{background:rgba(255,255,255,0.05);color:#fff;border-left-color:var(--accent);}
+.adnav-label{font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:16px 20px 6px;font-family:var(--mono);}
+.admin-content{background:var(--paper);padding:32px 28px;overflow-y:auto;}
+@media(max-width:600px){.admin-content{padding:20px 16px;}}
+.admin-view{display:none;}
+.admin-view.active{display:block;}
+.admin-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
+.admin-title{font-family:var(--serif);font-size:1.7rem;font-weight:700;}
+.admin-sub{color:var(--muted);font-size:0.86rem;margin-top:3px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+@media(max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:18px;border-top:3px solid var(--accent);}
+.stat-card:nth-child(2){border-top-color:#27ae60;}
+.stat-card:nth-child(3){border-top-color:#f39c12;}
+.stat-card:nth-child(4){border-top-color:#3498db;}
+.stat-n{font-family:var(--serif);font-size:2rem;font-weight:900;line-height:1;}
+.stat-l{font-size:0.7rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:1px;font-family:var(--mono);}
+.form-group{margin-bottom:16px;}
+label{display:block;font-size:0.74rem;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:#555;margin-bottom:6px;font-family:var(--mono);}
+input[type=text],textarea,select{width:100%;padding:11px 14px;background:#fff;border:1.5px solid var(--border);border-radius:3px;font-family:var(--sans);font-size:0.92rem;color:var(--ink);outline:none;transition:border-color 0.2s;}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent);}
+textarea{resize:vertical;min-height:240px;line-height:1.7;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+.btn{padding:11px 22px;border:none;border-radius:3px;cursor:pointer;font-family:var(--sans);font-size:0.88rem;font-weight:500;transition:all 0.2s;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#a01f15;transform:translateY(-1px);}
+.btn-secondary{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+.btn-secondary:hover{border-color:var(--ink);}
+.btn-danger{background:#e74c3c;color:#fff;font-size:0.76rem;padding:5px 11px;}
+.btn-danger:hover{background:#c0392b;}
+.btn-edit{background:transparent;color:var(--ink);border:1px solid var(--border);font-size:0.76rem;padding:5px 11px;}
+.btn-edit:hover{border-color:var(--ink);}
+.posts-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.posts-table th{text-align:left;padding:11px 16px;font-size:0.66rem;letter-spacing:1px;text-transform:uppercase;background:var(--cream);color:#666;border-bottom:1px solid var(--border);font-family:var(--mono);}
+.posts-table td{padding:13px 16px;border-bottom:1px solid var(--border);font-size:0.84rem;vertical-align:middle;}
+.posts-table tr:last-child td{border-bottom:none;}
+.posts-table tr:hover td{background:rgba(191,36,25,0.02);}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:0.66rem;font-weight:500;font-family:var(--mono);}
+.badge-pub{background:#e8f5e9;color:#2e7d32;}
+.badge-draft{background:#fff8e1;color:#f57f17;}
+.search-row{display:flex;gap:8px;margin-bottom:18px;}
+.search-row input{flex:1;}
+.empty-state{text-align:center;padding:56px 20px;color:var(--muted);}
+.empty-emoji{font-size:3rem;margin-bottom:14px;}
+.empty-state h3{font-family:var(--serif);font-size:1.3rem;color:var(--ink);margin-bottom:6px;}
+
+/* LOGIN */
+.login-wrap{min-height:calc(100vh - 63px);display:flex;align-items:center;justify-content:center;background:var(--cream);}
+.login-card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:40px;width:min(380px,90vw);}
+.login-logo{font-family:var(--serif);font-size:1.8rem;font-style:italic;text-align:center;margin-bottom:8px;}
+.login-logo span{color:var(--accent);}
+.login-sub{text-align:center;color:var(--muted);font-size:0.84rem;margin-bottom:28px;font-family:var(--mono);}
+.login-error{background:#fff5f5;border:1px solid #fecaca;color:#c0392b;padding:10px 14px;border-radius:3px;font-size:0.84rem;margin-bottom:16px;display:none;}
+.login-error.show{display:block;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:20px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:3px;font-size:0.84rem;z-index:1000;transform:translateY(100px);opacity:0;transition:all 0.3s;border-left:4px solid var(--accent);font-family:var(--mono);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* FOOTER */
+.site-footer{background:var(--ink);color:rgba(255,255,255,0.5);text-align:center;padding:40px 20px;}
+.footer-logo{font-family:var(--serif);font-size:1.6rem;font-style:italic;color:#fff;margin-bottom:8px;}
+.footer-logo span{color:var(--accent);}
+.footer-tagline{font-size:0.84rem;margin-bottom:18px;}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.footer-nav a{color:rgba(255,255,255,0.5);font-size:0.8rem;padding:4px 10px;transition:color 0.2s;}
+.footer-nav a:hover{color:#fff;}
+.footer-copy{font-size:0.76rem;font-family:var(--mono);}
+
+/* PAGE SYSTEM */
+.page{display:none;}
+.page.active{display:block;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')" style="cursor:pointer;">GK<span>Writes</span></div>
+    <nav class="main-nav">
+      <span class="nav-link active" onclick="showPage('home')">Home</span>
+      <span class="nav-link" onclick="filterCat('Tech')">Tech</span>
+      <span class="nav-link" onclick="filterCat('Life')">Life</span>
+      <span class="nav-link" onclick="filterCat('Gaming')">Gaming</span>
+      <span class="nav-link" onclick="filterCat('Web Dev')">Web Dev</span>
+      <span class="nav-link" onclick="showPage('about')">About</span>
+    </nav>
+    <div class="header-right">
+      <button class="search-btn" onclick="toggleSearch()">🔍</button>
+      <span class="write-btn" onclick="showPage('admin')" style="cursor:pointer;">✍️ Write</span>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search articles..." oninput="doSearch(this.value)">
+    <button class="search-close" onclick="toggleSearch()">✕</button>
+  </div>
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div id="page-home" class="page active">
+  <section class="hero" id="hero-section"></section>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Tech & Web Dev</span><span>◆</span><span>Life & Stories</span><span>◆</span>
+      <span>Gaming Culture</span><span>◆</span><span>Lucknow, India</span><span>◆</span>
+      <span>Ideas Worth Reading</span><span>◆</span><span>GK Writes</span><span>◆</span>
+      <span>Tech & Web Dev</span><span>◆</span><span>Life & Stories</span><span>◆</span>
+      <span>Gaming Culture</span><span>◆</span><span>Lucknow, India</span><span>◆</span>
+    </div>
+  </div>
+  <div class="main-wrap">
+    <div class="main-grid">
+      <div class="posts-col">
+        <div class="section-hdr"><h2>Latest Articles</h2><div class="section-line"></div></div>
+        <div id="posts-grid" class="posts-grid"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="widget author-widget">
+          <div class="author-av">G</div>
+          <div class="author-name">Gautam</div>
+          <div class="author-bio">Writer, developer & curious soul from Lucknow. Writing about tech, life, gaming and everything in between.</div>
+          <div class="author-stats">
+            <div class="astat"><span class="astat-n" id="sb-posts">0</span><span class="astat-l">Posts</span></div>
+            <div class="astat"><span class="astat-n" id="sb-views">0</span><span class="astat-l">Reads</span></div>
+          </div>
+        </div>
+        <div class="widget">
+          <div class="widget-title">Categories</div>
+          <div id="cat-list" class="cat-list"></div>
+        </div>
+        <div class="widget nl-widget">
+          <div class="widget-title">Stay Updated</div>
+          <p class="nl-text">New articles, no spam ever.</p>
+          <input type="email" class="nl-input" placeholder="your@email.com">
+          <button class="nl-btn" onclick="showToast('✅ Subscribed!')">Subscribe</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ARTICLE PAGE ══════════════ -->
+<div id="page-article" class="page">
+  <div class="article-wrap">
+    <span class="back-btn" onclick="showPage('home')">← Back to Blog</span>
+    <div id="article-content"></div>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT PAGE ══════════════ -->
+<div id="page-about" class="page">
+  <div style="max-width:680px;margin:0 auto;padding:56px 20px;">
+    <span class="back-btn" onclick="showPage('home')">← Back to Blog</span>
+    <div style="text-align:center;margin-bottom:40px;">
+      <div class="author-av" style="width:100px;height:100px;font-size:2.5rem;margin:0 auto 16px;">G</div>
+      <h1 style="font-family:var(--serif);font-size:2.2rem;margin-bottom:8px;">Gautam</h1>
+      <p style="color:var(--muted);font-family:var(--mono);font-size:0.84rem;">Writer • Developer • Lucknow</p>
+    </div>
+    <div style="font-size:1.05rem;line-height:1.85;font-family:var(--serif);color:#2a2a2a;">
+      <p style="margin-bottom:1.4em;">Namaste! Main Gautam hoon — Lucknow se. Main tech, web development, gaming aur life ke baare mein likhta hoon.</p>
+      <p style="margin-bottom:1.4em;">GK Writes meri ek jagah hai jahan main apne ideas share karta hoon. Yahan aapko honest, clear aur useful content milega — bina kisi bakwaas ke.</p>
+      <p style="margin-bottom:1.4em;">Web development seekh raha hoon — HTML, CSS, JavaScript se lekar real projects tak. Yeh journey is blog pe document ho rahi hai.</p>
+      <p>Agar koi sawaal ho ya baat karni ho — feel free to reach out! ✌️</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ADMIN PAGE ══════════════ -->
+<div id="page-admin" class="page">
+  <!-- LOGIN -->
+  <div id="admin-login" style="display:none;">
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-logo">GK<span>Writes</span></div>
+        <div class="login-sub">Admin Panel</div>
+        <div class="login-error" id="login-error">Wrong password!</div>
+        <div class="form-group"><label>Password</label><input type="text" id="login-pass" placeholder="Enter password..."></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="doLogin()">Login →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="admin-dash" style="display:none;">
+    <div class="admin-wrap">
+      <div class="admin-sidebar">
+        <div class="admin-logo">GK Writes</div>
+        <div class="adnav-label">Content</div>
+        <div class="adnav active" id="anav-overview" onclick="switchView('overview')">📊 Overview</div>
+        <div class="adnav" id="anav-new" onclick="switchView('new')">✍️ New Post</div>
+        <div class="adnav" id="anav-posts" onclick="switchView('posts')">📄 All Posts</div>
+        <div class="adnav-label">Navigate</div>
+        <div class="adnav" onclick="adminLogout()">👁️ View Blog</div>
+        <div class="adnav" onclick="adminLogout()">🚪 Logout</div>
+      </div>
+      <div class="admin-content">
+
+        <!-- OVERVIEW -->
+        <div class="admin-view active" id="view-overview">
+          <div class="admin-hdr">
+            <div><div class="admin-title">Good day, Gautam 👋</div><div class="admin-sub">Your blog at a glance.</div></div>
+            <button class="btn btn-primary" onclick="switchView('new')">+ New Post</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-n" id="d-total">0</div><div class="stat-l">Total Posts</div></div>
+            <div class="stat-card"><div class="stat-n" id="d-pub">0</div><div class="stat-l">Published</div></div>
+            <div class="stat-card"><div class="stat-n" id="d-draft">0</div><div class="stat-l">Drafts</div></div>
+            <div class="stat-card"><div class="stat-n" id="d-views">0</div><div class="stat-l">Total Views</div></div>
+          </div>
+          <div class="section-hdr"><h2>Recent Posts</h2><div class="section-line"></div></div>
+          <div id="overview-list"></div>
+        </div>
+
+        <!-- NEW POST -->
+        <div class="admin-view" id="view-new">
+          <div class="admin-hdr">
+            <div><div class="admin-title" id="editor-title">New Article</div><div class="admin-sub">Write something worth reading.</div></div>
+          </div>
+          <div class="form-group"><label>Title *</label><input type="text" id="p-title" placeholder="Enter a compelling headline..."></div>
+          <div class="form-row">
+            <div class="form-group"><label>Category</label>
+              <select id="p-cat">
+                <option>Tech</option><option>Life</option><option>Gaming</option>
+                <option>Web Dev</option><option>Opinion</option><option>Tutorial</option><option>India</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Status</label>
+              <select id="p-status"><option value="published">Published</option><option value="draft">Draft</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Short Excerpt</label><input type="text" id="p-excerpt" placeholder="A short description shown in the blog feed..."></div>
+          <div class="form-group"><label>Article Body * (supports **bold** and ## headings)</label>
+            <textarea id="p-body" placeholder="Write your article here...&#10;&#10;Use blank lines to separate paragraphs.&#10;Use **text** for bold.&#10;Use ## Heading for headings."></textarea>
+          </div>
+          <div class="form-group"><label>Cover Emoji</label><input type="text" id="p-emoji" placeholder="🚀" maxlength="4" style="width:80px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="savePost()">🚀 Publish</button>
+            <button class="btn btn-secondary" onclick="savePost('draft')">Save Draft</button>
+            <button class="btn btn-secondary" onclick="clearEditor()">Clear</button>
+          </div>
+          <input type="hidden" id="edit-id">
+        </div>
+
+        <!-- ALL POSTS -->
+        <div class="admin-view" id="view-posts">
+          <div class="admin-hdr">
+            <div><div class="admin-title">All Posts</div><div class="admin-sub">Manage your articles.</div></div>
+            <button class="btn btn-primary" onclick="switchView('new')">+ New Post</button>
+          </div>
+          <div class="search-row"><input type="text" id="search-admin" placeholder="Search..." oninput="renderTable()"></div>
+          <div id="posts-table"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-logo">GK<span>Writes</span></div>
+  <p class="footer-tagline">Ideas, stories & code from Lucknow</p>
+  <nav class="footer-nav">
+    <span onclick="showPage('home')" style="cursor:pointer;">Home</span>
+    <span onclick="showPage('about')" style="cursor:pointer;">About</span>
+    <span onclick="showPage('admin')" style="cursor:pointer;">Admin</span>
+  </nav>
+  <p class="footer-copy">© 2024 GK Writes • Made with ❤️ in Lucknow</p>
+</footer>
+
+<script>
+// ════════════════════════════════
+//  DATABASE — localStorage
+// ════════════════════════════════
+const ADMIN_PASS = 'gkwrites123';
+
+const DB = {
+  getPosts(){ return JSON.parse(localStorage.getItem('gkw_posts')||'[]'); },
+  save(posts){ localStorage.setItem('gkw_posts', JSON.stringify(posts)); },
+  add(post){
+    const posts = this.getPosts();
+    post.id = 'p'+Date.now();
+    post.date = new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    post.readTime = Math.max(1,Math.ceil((post.body||'').split(' ').length/200));
+    post.views = 0;
+    posts.unshift(post);
+    this.save(posts);
+    return post;
+  },
+  update(id, data){
+    const posts = this.getPosts();
+    const i = posts.findIndex(p=>p.id===id);
+    if(i>-1){ posts[i]={...posts[i],...data,readTime:Math.max(1,Math.ceil((data.body||posts[i].body||'').split(' ').length/200))}; this.save(posts); }
+  },
+  delete(id){ this.save(this.getPosts().filter(p=>p.id!==id)); },
+  view(id){
+    const posts=this.getPosts();
+    const p=posts.find(p=>p.id===id);
+    if(p){p.views=(p.views||0)+1;this.save(posts);}
+  }
+};
+
+// ── SEED DATA ──
+function seed(){
+  if(DB.getPosts().length>0) return;
+  DB.add({title:'Why I Started Writing Online',body:`Writing has always been my way of making sense of things. When ideas stay inside my head, they feel enormous and unsolvable. But the moment I start writing them down, they shrink to a size I can actually deal with.\n\nI grew up in Lucknow — a city known for its tehzeeb, its language, and its love of expression. Something in that culture shaped the way I think about words.\n\nThis blog, GK Writes, is my attempt to contribute to that tradition. Not through poetry, but through honest, clear thinking about the things that matter to me.\n\nIf you've found your way here, welcome. Let's figure things out together.`,category:'Life',status:'published',emoji:'✨',excerpt:'Writing is how I think clearly. This blog is my way of thinking out loud — openly, honestly.',featured:true});
+  DB.add({title:'Learning Web Dev from Scratch: What Actually Works',body:`Six months ago, I didn't know the difference between padding and margin. Today I'm building full websites. Here's what I actually learned.\n\n**The Tutorial Trap**\n\nThe biggest mistake beginners make is watching tutorials without building anything. You watch, understand, feel good — then open a blank file and draw a complete blank.\n\n**Build Real Things**\n\nMy first real project was GK Store — a grocery delivery website. It was messy. The CSS was chaos. But I learned more from that project than from any tutorial.\n\nIf you're starting your web dev journey, just start. The first thing you build will be ugly. That's completely fine.`,category:'Web Dev',status:'published',emoji:'💻',excerpt:'From zero CSS knowledge to building real projects — the honest truth about what works.',featured:false});
+  DB.add({title:'GTA V and the Art of Open-World Storytelling',body:`People who've never played GTA V often dismiss it as a mindless crime simulator. They're missing the point entirely.\n\nGrand Theft Auto V is one of the sharpest pieces of cultural satire of the last decade. It skewers capitalism, celebrity culture, and the myth of the self-made man.\n\n**Three Protagonists, Three Perspectives**\n\nThe genius of GTA V's story is its three protagonists. Michael is the retired criminal living the American Dream — and discovering it's hollow. Trevor is chaos. Franklin is the young hustler trying to climb out.\n\nI installed GTA V on my laptop recently. The world still feels alive. Still feels funny. Still feels angry in the right way. That's what great art does.`,category:'Gaming',status:'published',emoji:'🎮',excerpt:"GTA V isn't just a game — it's sharp satire wrapped in an open world.",featured:false});
+}
+
+// ════════════════════════════════
+//  ROUTING
+// ════════════════════════════════
+let currentCat = null;
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(page==='home'){ currentCat=null; renderHome(); }
+  if(page==='admin'){ renderAdmin(); }
+  window.scrollTo(0,0);
+}
+
+function filterCat(cat){
+  currentCat = cat;
+  showPage('home');
+}
+
+// ════════════════════════════════
+//  HOME
+// ════════════════════════════════
+function renderHome(){
+  const allPosts = DB.getPosts().filter(p=>p.status==='published');
+  const posts = currentCat ? allPosts.filter(p=>p.category===currentCat) : allPosts;
+  const featured = !currentCat ? (allPosts.find(p=>p.featured) || allPosts[0]) : null;
+
+  // Sidebar stats
+  document.getElementById('sb-posts').textContent = allPosts.length;
+  document.getElementById('sb-views').textContent = allPosts.reduce((s,p)=>s+(p.views||0),0);
+
+  // Hero
+  const hero = document.getElementById('hero-section');
+  if(featured){
+    hero.innerHTML=`<div class="hero-inner">
+      <div class="hero-badge">✦ Featured Post</div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-cat">${featured.category}</div>
+          <h1 class="hero-title"><a href="#" onclick="openPost('${featured.id}');return false;">${featured.title}</a></h1>
+          <p class="hero-excerpt">${featured.excerpt||''}</p>
+          <div class="hero-meta">
+            <span>${featured.date}</span>
+            <span class="rt">⏱ ${featured.readTime} min read</span>
+            <span>${featured.views||0} views</span>
+          </div>
+          <a href="#" class="hero-btn" onclick="openPost('${featured.id}');return false;">Read Article →</a>
+        </div>
+        <div class="hero-emoji">${featured.emoji||'📄'}</div>
+      </div>
+    </div>`;
+    hero.style.display='block';
+  } else {
+    hero.style.display = currentCat ? 'none' : 'block';
+    if(!currentCat) hero.innerHTML=`<div class="hero-inner"><div class="hero-empty"><h1>Welcome to GK Writes</h1><p>Ideas, stories & code from Lucknow</p><a href="#" class="hero-btn" onclick="showPage('admin');return false;">Write First Post →</a></div></div>`;
+  }
+
+  // Posts grid
+  const grid = document.getElementById('posts-grid');
+  const display = featured ? posts.filter(p=>p.id!==featured.id) : posts;
+
+  if(display.length===0){
+    grid.innerHTML=`<div class="empty-state"><div class="empty-emoji">${currentCat?'🔍':'📝'}</div><h3>${currentCat?'No posts in '+currentCat:'No posts yet!'}</h3><p><a href="#" onclick="showPage('admin');return false;" style="color:var(--accent);">Write your first post →</a></p></div>`;
+    return;
+  }
+  grid.innerHTML = display.map((p,i)=>`
+    <article class="post-card" style="animation-delay:${i*0.06}s" onclick="openPost('${p.id}')">
+      <div class="pc-emoji">${p.emoji||'📄'}</div>
+      <div class="pc-body">
+        <div class="pc-cat">${p.category}</div>
+        <div class="pc-title">${p.title}</div>
+        <p class="pc-excerpt">${p.excerpt||''}</p>
+        <div class="pc-footer">
+          <span>${p.date}</span>
+          <span class="pc-rt">⏱ ${p.readTime} min</span>
+          <span>${p.views||0} views</span>
+        </div>
+      </div>
+    </article>`).join('');
+
+  // Categories sidebar
+  const cats = {};
+  allPosts.forEach(p=>{cats[p.category]=(cats[p.category]||0)+1;});
+  document.getElementById('cat-list').innerHTML = Object.entries(cats).map(([c,n])=>`
+    <div class="cat-item" onclick="filterCat('${c}')">
+      <span>${c}</span><span class="cat-count">${n}</span>
+    </div>`).join('');
+}
+
+function openPost(id){
+  DB.view(id);
+  const post = DB.getPosts().find(p=>p.id===id);
+  if(!post) return;
+  const related = DB.getPosts().filter(p=>p.status==='published'&&p.id!==id&&p.category===post.category).slice(0,3);
+  const bodyHtml = (post.body||'')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^## (.+)$/gm,'<h2>$1</h2>')
+    .split(/\n\n+/).map(p=>p.startsWith('<h2>')?p:`<p>${p.trim()}</p>`).join('');
+
+  document.getElementById('article-content').innerHTML=`
+    <div class="art-cat">${post.category}</div>
+    <h1 class="art-title">${post.title}</h1>
+    <div class="art-meta">
+      <span><strong>Gautam</strong></span>
+      <span>${post.date}</span>
+      <span>⏱ ${post.readTime} min read</span>
+      <span>${post.views||0} views</span>
+    </div>
+    <div class="art-cover">${post.emoji||'📄'}</div>
+    <div class="art-body">${bodyHtml}</div>
+    ${related.length?`<div class="related-section">
+      <div class="related-title">More in ${post.category}</div>
+      <div class="related-grid">${related.map(r=>`
+        <div class="related-card" onclick="openPost('${r.id}')">
+          <div class="rc-cat">${r.category}</div>
+          <div class="rc-title">${r.title}</div>
+        </div>`).join('')}
+      </div>
+    </div>`:''}`;
+  showPage('article');
+}
+
+// ════════════════════════════════
+//  SEARCH
+// ════════════════════════════════
+function toggleSearch(){
+  document.getElementById('searchOverlay').classList.toggle('open');
+  if(document.getElementById('searchOverlay').classList.contains('open'))
+    setTimeout(()=>document.getElementById('searchInput').focus(),100);
+}
+let st;
+function doSearch(q){
+  clearTimeout(st);
+  if(q.length<2){document.getElementById('searchResults').innerHTML='';return;}
+  st=setTimeout(()=>{
+    const results=DB.getPosts().filter(p=>p.status==='published'&&(p.title.toLowerCase().includes(q.toLowerCase())||p.excerpt.toLowerCase().includes(q.toLowerCase())));
+    document.getElementById('searchResults').innerHTML=results.length
+      ?results.map(r=>`<div class="sr-item" onclick="toggleSearch();openPost('${r.id}')"><div class="sr-cat">${r.category}</div><div class="sr-title">${r.title}</div></div>`).join('')
+      :'<div class="sr-empty">No results found.</div>';
+  },300);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('searchOverlay').classList.remove('open');});
+
+// ════════════════════════════════
+//  ADMIN
+// ════════════════════════════════
+let adminLoggedIn = sessionStorage.getItem('gkw_admin')==='1';
+
+function renderAdmin(){
+  if(!adminLoggedIn){
+    document.getElementById('admin-login').style.display='block';
+    document.getElementById('admin-dash').style.display='none';
+  } else {
+    document.getElementById('admin-login').style.display='none';
+    document.getElementById('admin-dash').style.display='block';
+    renderDashboard();
+  }
+}
+
+function doLogin(){
+  const pass = document.getElementById('login-pass').value;
+  if(pass===ADMIN_PASS){
+    adminLoggedIn=true;
+    sessionStorage.setItem('gkw_admin','1');
+    renderAdmin();
+  } else {
+    document.getElementById('login-error').classList.add('show');
+  }
+}
+
+function adminLogout(){
+  adminLoggedIn=false;
+  sessionStorage.removeItem('gkw_admin');
+  showPage('home');
+}
+
+function switchView(v){
+  document.querySelectorAll('.admin-view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.adnav').forEach(el=>el.classList.remove('active'));
+  const n=document.getElementById('anav-'+v);
+  if(n)n.classList.add('active');
+  if(v==='posts')renderTable();
+  if(v==='overview')renderDashboard();
+}
+
+function renderDashboard(){
+  const posts=DB.getPosts();
+  document.getElementById('d-total').textContent=posts.length;
+  document.getElementById('d-pub').textContent=posts.filter(p=>p.status==='published').length;
+  document.getElementById('d-draft').textContent=posts.filter(p=>p.status==='draft').length;
+  document.getElementById('d-views').textContent=posts.reduce((s,p)=>s+(p.views||0),0);
+  document.getElementById('overview-list').innerHTML=posts.length
+    ?posts.slice(0,6).map(p=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-weight:500;font-size:0.9rem;">${p.title}</div>
+          <div style="font-size:0.74rem;color:var(--muted);font-family:var(--mono);margin-top:2px;">${p.date} · ${p.readTime} min · ${p.views||0} views</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge badge-${p.status==='published'?'pub':'draft'}">${p.status}</span>
+          <button class="btn btn-edit" onclick="editPost('${p.id}')">Edit</button>
+        </div>
+      </div>`).join('')
+    :`<div class="empty-state"><div class="empty-emoji">✍️</div><h3>No posts yet!</h3></div>`;
+}
+
+function savePost(forceStatus){
+  const title=document.getElementById('p-title').value.trim();
+  const body=document.getElementById('p-body').value.trim();
+  if(!title||!body){showToast('⚠️ Title aur body zaroori hai!');return;}
+  const id=document.getElementById('edit-id').value;
+  const status=forceStatus||document.getElementById('p-status').value;
+  const data={title,body,excerpt:document.getElementById('p-excerpt').value.trim(),category:document.getElementById('p-cat').value,status,emoji:document.getElementById('p-emoji').value.trim()||'📄',featured:false};
+  if(id){DB.update(id,data);showToast('✅ Article update ho gaya!');}
+  else{DB.add(data);showToast(status==='published'?'🚀 Article publish ho gaya!':'💾 Draft save ho gaya!');}
+  clearEditor();
+  switchView('posts');
+}
+
+function clearEditor(){
+  ['p-title','p-body','p-excerpt','p-emoji'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('edit-id').value='';
+  document.getElementById('editor-title').textContent='New Article';
+}
+
+function editPost(id){
+  const p=DB.getPosts().find(p=>p.id===id);
+  if(!p)return;
+  document.getElementById('p-title').value=p.title;
+  document.getElementById('p-body').value=p.body;
+  document.getElementById('p-excerpt').value=p.excerpt||'';
+  document.getElementById('p-cat').value=p.category;
+  document.getElementById('p-status').value=p.status;
+  document.getElementById('p-emoji').value=p.emoji||'';
+  document.getElementById('edit-id').value=p.id;
+  document.getElementById('editor-title').textContent='Edit Article';
+  switchView('new');
+}
+
+function deletePost(id){
+  if(!confirm('Delete this article?'))return;
+  DB.delete(id);
+  showToast('🗑️ Deleted!');
+  renderTable();renderDashboard();
+}
+
+function renderTable(){
+  const q=(document.getElementById('search-admin')?.value||'').toLowerCase();
+  let posts=DB.getPosts();
+  if(q)posts=posts.filter(p=>p.title.toLowerCase().includes(q)||p.category.toLowerCase().includes(q));
+  if(!posts.length){document.getElementById('posts-table').innerHTML=`<div class="empty-state"><div class="empty-emoji">🔍</div><h3>Koi post nahi mili.</h3></div>`;return;}
+  document.getElementById('posts-table').innerHTML=`
+    <table class="posts-table">
+      <thead><tr><th>Title</th><th>Status</th><th>Date</th><th>Views</th><th>Actions</th></tr></thead>
+      <tbody>${posts.map(p=>`
+        <tr>
+          <td><strong>${p.title}</strong><br><span style="font-size:0.72rem;color:var(--muted);font-family:var(--mono)">${p.category}</span></td>
+          <td><span class="badge badge-${p.status==='published'?'pub':'draft'}">${p.status}</span></td>
+          <td style="font-family:var(--mono);font-size:0.78rem;">${p.date}</td>
+          <td style="font-family:var(--mono);font-size:0.78rem;">${p.views||0}</td>
+          <td><div style="display:flex;gap:6px;">
+            <button class="btn btn-edit" onclick="editPost('${p.id}')">Edit</button>
+            <button class="btn btn-danger" onclick="deletePost('${p.id}')">Del</button>
+          </div></td>
+        </tr>`).join('')}</tbody>
+    </table>`;
+}
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── INIT ──
+seed();
+renderHome();
+</script>
+</body>
+</html>
